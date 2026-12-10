@@ -405,7 +405,7 @@ make count        # instructions per lw_log(), from a QEMU execution trace
 
 **RISC-V, ESP32?** RV32 machine-mode traps are captured since 0.3, see [RISC-V](#risc-v); QEMU only so far. The ring, `lw_log` and `lw_print` are plain C and run anywhere (the host tests run them on x86-64). On ESP-IDF (Xtensa or RISC-V) the ring works, but IDF owns the trap vector, so getting the crash into the ring would mean hooking its panic handler, which this repo does not do.
 
-**Can I parse the ring on the host instead of printing on the device?** Yes: send `lw_export()` output and run `tools/lwdecode.py` on it, see [Shipping the ring](#shipping-the-ring).
+**Can I parse the ring on the host instead of printing on the device?** Yes. Copy the complete byte range from `lw_region()` as binary or whitespace-separated hex and run `python3 tools/lwparse.py region.bin`; its output can be piped into `lwsym.py`. If the device can call `lw_export()`, run `tools/lwdecode.py` on that smaller stream instead, as described in [Shipping the ring](#shipping-the-ring).
 
 ## License
 
