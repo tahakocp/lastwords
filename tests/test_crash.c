@@ -263,8 +263,17 @@ static uint32_t used_bytes(void)
 static void dump(const char *name, uint32_t *xbytes)
 {
     char path[256];
-    snprintf(path, sizeof path, "build/export-%s.bin", name);
+    size_t raw_size;
+    const void *raw = lw_region(&raw_size);
+    snprintf(path, sizeof path, "build/region-%s.bin", name);
     FILE *f = fopen(path, "wb");
+    CHECK(f != NULL);
+    if (!f)
+        return;
+    CHECK(fwrite(raw, 1, raw_size, f) == raw_size);
+    fclose(f);
+    snprintf(path, sizeof path, "build/export-%s.bin", name);
+    f = fopen(path, "wb");
     CHECK(f != NULL);
     if (!f)
         return;

@@ -17,6 +17,7 @@ test:
 	@$(CC) $(CFLAGS) -DLW_TEST_HOOK -DLW_NO_DEDUP -Isrc -o $(BUILD)/test_crash_nodedup tests/test_crash.c src/lastwords.c
 	@$(BUILD)/test_crash_nodedup | head -1
 	@python3 tests/test_decode.py $(BUILD)
+	@python3 tests/test_parse.py $(BUILD)
 
 test-asan:
 	@mkdir -p $(BUILD)
