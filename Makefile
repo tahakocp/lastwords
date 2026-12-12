@@ -2,7 +2,7 @@ CC      ?= cc
 CFLAGS  ?= -std=c99 -O2 -Wall -Wextra -Wpedantic -Werror
 BUILD   := build
 
-.PHONY: test test-asan qemu riscv armv8m rust rust-qemu size footprint count cross clean
+.PHONY: test test-asan qemu freertos riscv armv8m rust rust-qemu size footprint count cross clean
 
 CROSS_CPUS := cortex-m0plus cortex-m3 cortex-m4 cortex-m7 cortex-m23 cortex-m33 cortex-m55
 
@@ -29,6 +29,10 @@ test-asan:
 
 qemu:
 	$(MAKE) -C examples/qemu run-all
+
+# Fault from a FreeRTOS task running on PSP, under QEMU mps2-an385.
+freertos:
+	$(MAKE) -C examples/freertos run
 
 # RV32 machine-mode trap capture on QEMU virt (needs riscv-none-elf-gcc).
 riscv:
@@ -74,5 +78,6 @@ footprint count:
 clean:
 	rm -rf $(BUILD)
 	$(MAKE) -C examples/qemu clean
+	$(MAKE) -C examples/freertos clean
 	$(MAKE) -C examples/riscv clean
 	$(MAKE) -C examples/armv8m clean
