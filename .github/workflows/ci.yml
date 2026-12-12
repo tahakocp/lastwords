@@ -34,6 +34,8 @@ jobs:
         run: make cross
       - name: five boots, four crashes, on M0/M3/M4/M7
         run: make qemu
+      - name: fault from a FreeRTOS task using PSP
+        run: make freertos
       - name: web symbolizer against addr2line and lwsym.py
         run: node tests/check_web.mjs examples/qemu/build/demo-m{0,3,4,7}.elf
       - name: footprint and instruction count
@@ -45,7 +47,9 @@ jobs:
         if: always()
         with:
           name: qemu-transcripts
-          path: examples/qemu/build/run-*.txt
+          path: |
+            examples/qemu/build/run-*.txt
+            examples/freertos/build/run.txt
 
   armv8m:
     runs-on: ubuntu-latest
